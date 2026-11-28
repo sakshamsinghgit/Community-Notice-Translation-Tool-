@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Community Connect – Notice Translation Tool</title>
+    <meta
+      content="Create, explore and translate community notices. Five languages, one community."
+      name="description"
+    />
+    <meta content="Community Connect – Notice Translation Tool" property="og:title" />
+    <meta content="Stay connected, no matter your language." property="og:description" />
+    <meta content="website" property="og:type" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer="" src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content"> Skip to content </a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label="Community Connect home" class="brand" href="#home"> Community Connect </a>
+        <nav aria-label="Main navigation" class="primary-nav">
+          <a class="nav-link" href="#home"> Home </a>
+          <a class="nav-link" href="#notices"> Notice Board </a>
+          <a class="nav-link" href="#create"> Create Notice </a>
+          <a class="nav-link" href="#translate"> Translate </a>
+        </nav>
+        <div class="header-actions">
+          <button
+            aria-expanded="false"
+            aria-label="Open navigation"
+            class="btn ghost mobile-menu"
+            id="menu-button"
+            type="button"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <div class="view" id="home-view">
+        <section class="community-hero">
+          <div class="page-width hero-content">
+            <h1>Welcome to Community Connect</h1>
+            <p>
+              Stay informed with community notices. Share local updates and read available sample
+              translations in five languages.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#notices"> View Notice Board </a>
+              <a class="btn hero-outline" href="#create"> Create Notice </a>
+            </div>
+            <div class="hero-languages">
+              <span> English </span>
+              <span> हिन्दी </span>
+              <span> ਪੰਜਾਬੀ </span>
+              <span> Français </span>
+              <span> Español </span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section
+        aria-labelledby="board-title"
+        class="page-width notices-section view"
+        id="board-view"
+      >
+        <div class="board-heading">
+          <div>
+            <h2 id="board-title">
+              Community Notice Board
+              <span class="count-label" id="count-label"> 6 notices </span>
+            </h2>
+            <p>See what is happening around your neighbourhood.</p>
+          </div>
+          <a class="btn outline" href="#create"> Create Notice </a>
+        </div>
+        <div class="board-controls">
+          <div class="search-field">
+            <label class="sr-only" for="search"> Search notices </label>
+            <input
+              aria-label="Search notices"
+              id="search"
+              placeholder="Search notices..."
+              type="search"
+            />
+          </div>
+          <div class="language-filter">
+            <select aria-label="Filter by language" id="language-filter">
+              <option value="All">All languages</option>
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Punjabi</option>
+              <option>French</option>
+              <option>Spanish</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div aria-label="Filter by category" class="category-filters">
+            <button aria-pressed="true" class="btn secondary" data-category="All" type="button">
+              All
+            </button>
+            <button aria-pressed="false" class="btn ghost" data-category="Emergency" type="button">
+              Emergency
+            </button>
+            <button
+              aria-pressed="false"
+              class="btn ghost"
+              data-category="Community Event"
+              type="button"
+            >
+              Community Event
+            </button>
+            <button aria-pressed="false" class="btn ghost" data-category="Education" type="button">
+              Education
+            </button>
+            <button aria-pressed="false" class="btn ghost" data-category="General" type="button">
+              General
+            </button>
+          </div>
+          <span aria-live="polite" class="results-count" id="result-count"> </span>
+        </div>
+        <div class="notice-grid" id="notice-grid"></div>
+        <p class="status-message" id="board-status" role="status"></p>
+        <p class="session-note">
+          Your new notices stay here until you refresh the page.
+        </p>
+      </section>
+      <section class="page-width inner-page view" hidden="" id="create-view">
+        <a class="back-link" href="#notices"> Back to Notice Board </a>
+        <div class="page-intro">
+          <h1>Create Notice</h1>
+          <p>Have something useful to share? Add it here.</p>
+        </div>
+        <div class="create-layout">
+          <form class="notice-form" id="notice-form">
+            <section class="form-section">
+              <h2>Notice details</h2>
+              <label for="title"> Notice title * </label>
+              <input
+                id="title"
+                maxlength="120"
+                name="title"
+                placeholder="Write a short title for your update"
+                required=""
+              />
+              <label for="description"> Notice description * </label>
+              <textarea
+                id="description"
+                maxlength="5000"
+                name="description"
+                placeholder="Tell everyone what they need to know, including the time and place..."
+                required=""
+                rows="5"
+              ></textarea>
+              <label for="category"> Category * </label>
+              <select id="category" name="category" required="">
+                <option>Emergency</option>
+                <option>Community Event</option>
+                <option>Education</option>
+                <option>General</option>
+              </select>
+            </section>
+            <section class="form-section">
+              <h2>Language details</h2>
+              <div class="form-two-columns">
+                <div>
+                  <label for="language"> Original language * </label>
+                  <select id="language" name="language">
+                    <option>English</option>
+                    <option>Hindi</option>
+                    <option>Punjabi</option>
+                    <option>French</option>
+                    <option>Spanish</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="targetLanguage"> Target language * </label>
+                  <select id="targetLanguage" name="targetLanguage">
+                    <option>Hindi</option>
+                    <option>English</option>
+                    <option>Punjabi</option>
+                    <option>French</option>
+                    <option>Spanish</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-note">
+                Sample translations are available for selected existing notices only.
+              </p>
+            </section>
+            <section class="form-section">
+              <h2>Dates</h2>
+              <div class="form-two-columns">
+                <div>
+                  <label for="publishDate"> Publish date * </label>
+                  <input id="publishDate" name="publishDate" required="" type="date" />
+                </div>
+                <div>
+                  <label for="expiryDate"> Expiry date * </label>
+                  <input id="expiryDate" name="expiryDate" required="" type="date" />
+                </div>
+              </div>
+            </section>
+            <p class="form-error" hidden="" id="form-error" role="alert"></p>
+            <div class="form-actions">
+              <a class="btn outline" href="#notices"> Cancel </a>
+              <button class="btn" type="submit">Publish Notice</button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="page-width inner-page view" hidden="" id="translate-view">
+        <a class="back-link" href="#notices"> Back to Notice Board </a>
+        <div class="page-intro">
+          <h1>Translate Notice</h1>
+          <p>Choose a notice and check whether a translation is available.</p>
+        </div>
+        <div class="translation-disclaimer">
+          <p>
+            Prepared sample translations are available for selected notices. Live translation is not
+            connected.
+          </p>
+        </div>
+        <div class="translate-toolbar">
+          <div>
+            <label for="translate-notice"> Choose a notice </label>
+            <select id="translate-notice"></select>
+          </div>
+          <div>
+            <label for="translate-language"> Translate to </label>
+            <select id="translate-language">
+              <option>Hindi</option>
+              <option>English</option>
+              <option>Punjabi</option>
+              <option>French</option>
+              <option>Spanish</option>
+            </select>
+          </div>
+          <button class="btn" id="translate-button" type="button">Translate</button>
+        </div>
+        <div class="translation-panels">
+          <section class="translation-panel">
+            <div class="translation-panel-heading">
+              <span> Original notice </span>
+              <span class="subtle-tag" id="original-language"> English </span>
+            </div>
+            <div class="translation-copy" id="original-copy"></div>
+          </section>
+          <section aria-live="polite" class="translation-panel">
+            <div class="translation-panel-heading">
+              <span> Translation </span>
+              <span class="subtle-tag" id="result-language"> Hindi </span>
+            </div>
+            <div class="translation-copy" id="translation-copy">
+              <p>Choose a language to view the available sample translation.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="detail-title" class="notice-detail" id="notice-dialog">
+      <button
+        aria-label="Close notice"
+        class="btn ghost close-dialog"
+        id="close-dialog"
+        type="button"
+      >
+        Close
+      </button>
+      <div id="detail-content"></div>
+      <div class="detail-actions">
+        <button class="btn" id="detail-translate" type="button">Translate notice</button>
+        <button class="btn ghost" id="delete-button" type="button">Delete</button>
+      </div>
+      <div class="delete-confirmation" hidden="" id="delete-confirmation">
+        <p>Delete this notice? This cannot be undone.</p>
+        <div>
+          <button class="btn outline" id="cancel-delete" type="button">Cancel</button>
+          <button class="btn destructive" id="confirm-delete" type="button">Delete notice</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
